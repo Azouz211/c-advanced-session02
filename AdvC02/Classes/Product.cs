@@ -44,6 +44,20 @@ namespace AdvC02.Classes
             }
             return results;
         }
+
+        public static void Report (List<Product> products , Action<Product> format )
+        {
+            if (products is null)
+                throw new ArgumentNullException();
+            if (format is null)
+                throw new ArgumentNullException();
+            foreach (var product in products)
+            {
+                format(product);
+            }
+        }
+
+        
         public override string ToString() =>
             $" {Name} ({Category}) - ${Price} | Stock: {Stock}";
 
