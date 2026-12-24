@@ -13,7 +13,7 @@ namespace AdvC02.Classes
         public int Stock { get; set; }
 
 
-        List<Product> Products = new()
+        public static List<Product> Products = new()
         {
             new Product { Id=1, Name="Laptop", Category="Electronics", Price=1200, Stock=10 },
             new Product { Id=2,Name="Phone", Category="Electronics", Price=800, Stock=25 },
@@ -28,11 +28,24 @@ namespace AdvC02.Classes
         };
 
 
-        public static void SearchProducts(List<Product> products, Func<Product, bool> filter)
+        public static List<Product> SearchProducts(List<Product> products, Func<Product, bool> filter)
         {
 
+            if (products is null)
+                throw new ArgumentNullException();
+            if (filter is null)
+                throw new ArgumentNullException();
 
+            List<Product> results = new();
+            foreach (var product in products)
+            {
+                if (filter(product))
+                    results.Add(product);
+            }
+            return results;
         }
+        public override string ToString() =>
+            $" {Name} ({Category}) - ${Price} | Stock: {Stock}";
 
     }
 }
