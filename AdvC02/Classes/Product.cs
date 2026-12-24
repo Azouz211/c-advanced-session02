@@ -71,6 +71,37 @@ namespace AdvC02.Classes
             return results;
         }
 
+        public static List<Product> FilterProducts (List<Product> products, Predicate<Product> filter)
+        {
+            if (products is null)
+                throw new ArgumentNullException();
+            if (filter is null)
+                throw new ArgumentNullException();
+            List<Product> results = new();
+            foreach (var product in products)
+            {
+                if (filter(product))
+                    results.Add(product);
+            }
+            return results;
+        }
+
+        public static List<string> LowStock (List <Product> products , Func<Product, string> alert )
+        {
+            if (products is null)
+                throw new ArgumentNullException();
+            if (alert is null)
+                throw new ArgumentNullException();
+            List<string> results = new();
+            foreach (var product in products)
+            {
+                if (product.Stock < 20)
+                    results.Add(alert(product));
+            }
+            return results;
+        }
+        
+
 
 
 

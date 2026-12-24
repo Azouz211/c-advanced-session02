@@ -43,18 +43,27 @@ namespace AdvC02
 
             #region Task 3
 
-            List<Product> products3 = Product.Products;
-            Console.WriteLine("===  Summary List ===");
-            List<string> summaries = Product.TransformProducts(products3, p => $"{p.Name} (${p.Price:0.##})");
-            foreach (var summary in summaries)
-              Console.WriteLine(summary);
-            Console.WriteLine();
-            Console.WriteLine();
+            //List<Product> products3 = Product.Products;
+            //Console.WriteLine("===  Summary List ===");
+            //List<string> summaries = Product.TransformProducts(products3, p => $"{p.Name} (${p.Price:0.##})");
+            //foreach (var summary in summaries)
+            //  Console.WriteLine(summary);
+            //Console.WriteLine();
+            //Console.WriteLine();
 
-            Console.WriteLine("\n===  Price Label ===");
-            List<string> labels = Product.TransformProducts(products3,p => p.Price > 100 ? "Expensive!" : "Affordable");
-            for (int i = 0; i < products3.Count; i++)
-                Console.WriteLine($"{products3[i].Name}: {labels[i]}");
+            //Console.WriteLine("\n===  Price Label ===");
+            //List<string> labels = Product.TransformProducts(products3,p => p.Price > 100 ? "Expensive!" : "Affordable");
+            //for (int i = 0; i < products3.Count; i++)
+            //    Console.WriteLine($"{products3[i].Name}: {labels[i]}");
+
+            #endregion
+
+            #region Task 4 
+            var products4 = Product.Products;
+            Console.WriteLine("--------Low Stock Products--------");
+            var lowStockProducts = Product.LowStock(products4, p => $"[LOW STOCK] {p.Name} Only {p.Stock} left!!!!");
+            foreach (var product in lowStockProducts)
+                Console.WriteLine(product);
 
             #endregion
         }
