@@ -32,12 +32,29 @@ namespace AdvC02
             #endregion
 
             #region Task 2
-            List<Product> products2 = Product.Products;
-            Console.WriteLine("--------Short Report--------");
-            Product.Report(products2, p => Console.WriteLine($"Product Name: {p.Name}, Price: {p.Price}"));
+            //List<Product> products2 = Product.Products;
+            //Console.WriteLine("--------Short Report--------");
+            //Product.Report(products2, p => Console.WriteLine($"Product Name: {p.Name}, Price: {p.Price}"));
+            //Console.WriteLine();
+            //Console.WriteLine("-------- Detailed Report --------");
+            //Product.Report(products2, p => Console.WriteLine($"Product Name: {p.Name}, Category: {p.Category}, Price: {p.Price}, Stock: {p.Stock}"));
+
+            #endregion
+
+            #region Task 3
+
+            List<Product> products3 = Product.Products;
+            Console.WriteLine("===  Summary List ===");
+            List<string> summaries = Product.TransformProducts(products3, p => $"{p.Name} (${p.Price:0.##})");
+            foreach (var summary in summaries)
+              Console.WriteLine(summary);
             Console.WriteLine();
-            Console.WriteLine("-------- Detailed Report --------");
-            Product.Report(products2, p => Console.WriteLine($"Product Name: {p.Name}, Category: {p.Category}, Price: {p.Price}, Stock: {p.Stock}"));
+            Console.WriteLine();
+
+            Console.WriteLine("\n===  Price Label ===");
+            List<string> labels = Product.TransformProducts(products3,p => p.Price > 100 ? "Expensive!" : "Affordable");
+            for (int i = 0; i < products3.Count; i++)
+                Console.WriteLine($"{products3[i].Name}: {labels[i]}");
 
             #endregion
         }

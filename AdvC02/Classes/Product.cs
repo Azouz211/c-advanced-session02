@@ -57,9 +57,22 @@ namespace AdvC02.Classes
             }
         }
 
-        
-        public override string ToString() =>
-            $" {Name} ({Category}) - ${Price} | Stock: {Stock}";
+        public static List<TResult> TransformProducts<TResult>(List<Product> products,Func<Product, TResult> transform)
+        {
+            ArgumentNullException.ThrowIfNull(products);
+            ArgumentNullException.ThrowIfNull(transform);
+
+            var results = new List<TResult>();
+            foreach (var product in products)
+            {
+                results.Add(transform(product));
+            }
+
+            return results;
+        }
+
+
+
 
     }
 }
